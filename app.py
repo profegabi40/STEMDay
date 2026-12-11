@@ -49,31 +49,184 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Custom CSS for styling
+# Custom CSS for modern, engaging design
 st.markdown("""
 <style>
+    /* Main styling */
+    :root {
+        --primary: #008445;
+        --primary-dark: #004422;
+        --accent: #FFC857;
+        --success: #00AA55;
+        --warning: #FF6B6B;
+        --light: #F4F6F5;
+    }
+    
+    /* Metric card - modern design */
     .metric-card {
-        background-color: #F4F6F5;
+        background: linear-gradient(135deg, #F4F6F5 0%, #E8F0ED 100%);
         padding: 20px;
-        border-radius: 10px;
-        border-left: 4px solid #008445;
-        margin: 10px 0;
+        border-radius: 12px;
+        border: 2px solid #008445;
+        border-left: 5px solid #008445;
+        margin: 12px 0;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 132, 69, 0.1);
     }
+    
+    .metric-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 16px rgba(0, 132, 69, 0.2);
+    }
+    
+    /* Stage header - gradient and bold */
     .stage-header {
-        font-size: 2.5em;
-        font-weight: bold;
-        color: #008445;
+        background: linear-gradient(90deg, #008445 0%, #004422 100%);
+        color: white;
+        padding: 25px;
+        border-radius: 12px;
         margin: 20px 0;
+        font-size: 2.2em;
+        font-weight: 900;
+        letter-spacing: -0.5px;
+        box-shadow: 0 4px 12px rgba(0, 132, 69, 0.2);
     }
+    
+    /* Achievement badge - polished design */
     .achievement-badge {
         display: inline-block;
-        background-color: #008445;
+        background: linear-gradient(135deg, #008445 0%, #004422 100%);
         color: white;
-        padding: 10px 20px;
+        padding: 12px 24px;
+        border-radius: 25px;
+        margin: 8px;
+        font-weight: 700;
+        font-size: 1.05em;
+        box-shadow: 0 4px 12px rgba(0, 132, 69, 0.3);
+        transition: all 0.3s ease;
+        border: 2px solid white;
+    }
+    
+    .achievement-badge:hover {
+        transform: scale(1.08);
+        box-shadow: 0 6px 16px rgba(0, 132, 69, 0.4);
+    }
+    
+    /* Info box - important messages */
+    .info-box {
+        background-color: #E8F5E9;
+        border-left: 5px solid #00AA55;
+        padding: 16px;
+        border-radius: 8px;
+        margin: 15px 0;
+    }
+    
+    /* Warning/challenge box */
+    .challenge-box {
+        background: linear-gradient(135deg, #FFF8E1 0%, #FFFBF0 100%);
+        border-left: 5px solid #FFC857;
+        padding: 16px;
+        border-radius: 8px;
+        margin: 15px 0;
+        font-weight: 500;
+    }
+    
+    /* Button styling - more prominent */
+    .stButton > button {
+        background: linear-gradient(90deg, #008445 0%, #004422 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 24px;
+        font-weight: 600;
+        font-size: 1.1em;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0, 132, 69, 0.2);
+        width: 100%;
+    }
+    
+    .stButton > button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0, 132, 69, 0.4);
+    }
+    
+    /* Song card - visually appealing */
+    .song-card {
+        background: linear-gradient(135deg, #FFFFFF 0%, #F9F9F9 100%);
+        border: 2px solid #E0E0E0;
+        border-radius: 12px;
+        padding: 18px;
+        margin: 12px 0;
+        transition: all 0.3s ease;
+    }
+    
+    .song-card:hover {
+        border-color: #008445;
+        box-shadow: 0 6px 20px rgba(0, 132, 69, 0.15);
+    }
+    
+    .song-title {
+        font-size: 1.3em;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 8px;
+    }
+    
+    .song-stats {
+        font-size: 0.95em;
+        color: #666;
+        margin: 6px 0;
+    }
+    
+    .prediction-hit {
+        color: #00AA55;
+        font-weight: 700;
+        margin-top: 10px;
+        font-size: 1.1em;
+    }
+    
+    .prediction-miss {
+        color: #FF6B6B;
+        font-weight: 700;
+        margin-top: 10px;
+        font-size: 1.1em;
+    }
+    
+    /* Progress indicator */
+    .progress-step {
+        display: inline-block;
+        background: #E0E0E0;
+        color: #333;
+        padding: 10px 15px;
         border-radius: 20px;
         margin: 5px;
-        font-weight: bold;
+        font-weight: 600;
+        transition: all 0.3s ease;
     }
+    
+    .progress-step.active {
+        background: linear-gradient(90deg, #008445 0%, #004422 100%);
+        color: white;
+        transform: scale(1.05);
+    }
+    
+    /* Comparison cards */
+    .comparison-card {
+        background: linear-gradient(135deg, #F4F6F5 0%, #E8F0ED 100%);
+        border-radius: 12px;
+        padding: 20px;
+        margin: 15px 0;
+        text-align: center;
+        border: 2px solid #008445;
+    }
+    
+    .comparison-card h3 {
+        color: #008445;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+    
+    /* Footer */
     .footer {
         text-align: center;
         margin-top: 40px;
@@ -81,6 +234,25 @@ st.markdown("""
         border-top: 1px solid #ddd;
         font-size: 0.9em;
         color: #666;
+    }
+    
+    /* Callout - emphasis */
+    .callout {
+        background: linear-gradient(135deg, #E3F2FD 0%, #F3E5F5 100%);
+        border-left: 5px solid #008445;
+        padding: 16px;
+        border-radius: 8px;
+        margin: 15px 0;
+        font-size: 1.05em;
+        font-weight: 500;
+    }
+    
+    /* Visual separator with emoji */
+    .section-divider {
+        text-align: center;
+        margin: 25px 0;
+        font-size: 2em;
+        opacity: 0.6;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -146,38 +318,55 @@ def initialize_session_state():
 def stage_welcome():
     """Stage 1: Welcome"""
     st.markdown('<div class="stage-header">🎵 The Hit Song Challenge</div>', unsafe_allow_html=True)
-    st.markdown(f'### {APP_SUBTITLE}')
     
+    # Quick hook
     st.markdown("""
-    > You have just been hired as a data scientist for a music streaming company. 
-    > Your objective is to discover what makes songs popular, build a prediction model, 
-    > and use it to identify the next big hit. Can your model outperform artificial intelligence?
-    """)
+    <div class="challenge-box">
+    <strong>🎯 Your Mission:</strong> Can YOU predict which songs will become hits better than AI?
+    </div>
+    """, unsafe_allow_html=True)
     
-    col1, col2 = st.columns([1, 1])
+    # Two column layout for learning
+    col1, col2 = st.columns(2)
+    
     with col1:
-        st.markdown("### Learning Objectives")
-        st.markdown("✓ Discover patterns hidden in data")
-        st.markdown("✓ Build and test a prediction model")
-        st.markdown("✓ Explore how artificial intelligence learns from data")
+        st.markdown("""
+        <div class="metric-card">
+        <strong>📊 What You'll Do</strong><br>
+        • Explore music data<br>
+        • Build your prediction rules<br>
+        • Test on new songs<br>
+        • Battle an AI model
+        </div>
+        """, unsafe_allow_html=True)
     
     with col2:
-        st.markdown("### About This Activity")
-        st.markdown("⏱️ Time needed: 25-30 minutes")
-        st.markdown("👥 Team-friendly challenge")
-        st.markdown("🏆 Earn achievements and compete")
+        st.markdown("""
+        <div class="metric-card">
+        <strong>⏱️ Time & Competition</strong><br>
+        • 25-30 minute challenge<br>
+        • Independent sessions<br>
+        • Earn achievement badges<br>
+        • Compete for top score
+        </div>
+        """, unsafe_allow_html=True)
     
-    st.markdown("---")
-    st.markdown("### Your Team")
+    st.markdown('<div class="section-divider">✨</div>', unsafe_allow_html=True)
+    
+    # Team name input - simplified
+    st.markdown("**🎤 Choose Your Team Name** _(optional)_")
     team_nickname = st.text_input(
-        "Enter your team nickname (optional):",
+        "Team Name:",
         value=st.session_state.team_nickname,
-        key='nickname_input'
+        key='nickname_input',
+        placeholder="e.g., The Data Detectives"
     )
     st.session_state.team_nickname = team_nickname
     
-    st.markdown("---")
-    if st.button("🚀 Start Your Challenge", key='welcome_start'):
+    st.markdown('<div class="section-divider">🚀</div>', unsafe_allow_html=True)
+    
+    # Big call-to-action button
+    if st.button("🎬 START THE CHALLENGE", key='welcome_start', use_container_width=True):
         st.session_state.current_stage = 1
         st.rerun()
 
@@ -191,99 +380,150 @@ def stage_explore_data():
     df_train = load_training_data()
     
     st.markdown("""
-    Let's meet the data! We have information about past songs and whether they became hits.
-    Each song has two features we can use to make predictions.
-    """)
+    <div class="info-box">
+    You have data about past songs and which ones became hits. 
+    Your job: Find the patterns! 🔍
+    </div>
+    """, unsafe_allow_html=True)
     
-    col1, col2, col3 = st.columns(3)
+    # Quick stats grid
+    col1, col2, col3, col4, col5 = st.columns(5)
+    
+    hits = (df_train['Hit'] == 1).sum()
+    non_hits = (df_train['Hit'] == 0).sum()
+    avg_tempo = df_train['Tempo'].mean()
+    avg_energy = df_train['Energy'].mean()
+    
     with col1:
-        st.markdown(f"<div class='metric-card'><b>Total Songs</b><br>{len(df_train)}</div>", unsafe_allow_html=True)
+        st.markdown(f"""
+        <div class="metric-card" style="text-align: center;">
+        <div style="font-size: 2em; color: #008445;">🎵</div>
+        <strong>{len(df_train)}</strong><br>
+        <small>Total Songs</small>
+        </div>
+        """, unsafe_allow_html=True)
+    
     with col2:
-        hits = (df_train['Hit'] == 1).sum()
-        st.markdown(f"<div class='metric-card'><b>Hits</b><br>{hits}</div>", unsafe_allow_html=True)
+        st.markdown(f"""
+        <div class="metric-card" style="text-align: center;">
+        <div style="font-size: 2em; color: #00AA55;">✓</div>
+        <strong>{hits}</strong><br>
+        <small>Hits</small>
+        </div>
+        """, unsafe_allow_html=True)
+    
     with col3:
-        non_hits = (df_train['Hit'] == 0).sum()
-        st.markdown(f"<div class='metric-card'><b>Non-Hits</b><br>{non_hits}</div>", unsafe_allow_html=True)
+        st.markdown(f"""
+        <div class="metric-card" style="text-align: center;">
+        <div style="font-size: 2em; color: #FF6B6B;">✗</div>
+        <strong>{non_hits}</strong><br>
+        <small>Non-Hits</small>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col4:
+        st.markdown(f"""
+        <div class="metric-card" style="text-align: center;">
+        <div style="font-size: 2em;">🎼</div>
+        <strong>{avg_tempo:.0f}</strong><br>
+        <small>Avg Tempo</small>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col5:
+        st.markdown(f"""
+        <div class="metric-card" style="text-align: center;">
+        <div style="font-size: 2em;">⚡</div>
+        <strong>{avg_energy:.0f}</strong><br>
+        <small>Avg Energy</small>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    st.markdown('<div class="section-divider">📈</div>', unsafe_allow_html=True)
+    
+    # Visual explanation of features
+    st.markdown("**Understanding Your Features:**")
     
     col1, col2 = st.columns(2)
-    with col1:
-        avg_tempo = df_train['Tempo'].mean()
-        st.markdown(f"<div class='metric-card'><b>Average Tempo</b><br>{avg_tempo:.1f} BPM</div>", unsafe_allow_html=True)
-    with col2:
-        avg_energy = df_train['Energy'].mean()
-        st.markdown(f"<div class='metric-card'><b>Average Energy</b><br>{avg_energy:.1f}</div>", unsafe_allow_html=True)
     
-    st.markdown("---")
-    st.markdown("### Understanding the Features")
-    
-    col1, col2, col3 = st.columns(3)
     with col1:
         st.markdown("""
-        **🎼 Tempo (BPM)**
+        🎼 **Tempo (BPM)**
         
-        How fast a song is, measured in beats per minute.
-        - Lower = Slower, chiller vibes
-        - Higher = Faster, energetic beat
+        How fast the beat goes
+        - Slower (60-100) = Chilled vibes
+        - Faster (100-160) = Energetic beats
         """)
     
     with col2:
         st.markdown("""
-        **⚡ Energy**
+        ⚡ **Energy (0-100)**
         
-        How energetic a song feels, from 0 to 100.
-        - Lower = Calm, mellow
-        - Higher = Intense, powerful
+        How intense the song feels
+        - Lower (0-50) = Calm & mellow
+        - Higher (50-100) = Powerful & intense
         """)
     
-    with col3:
-        st.markdown("""
-        **🏆 Hit**
-        
-        Did this song reach a popularity threshold?
-        - ✓ Yes = Became a hit!
-        - ✗ No = Did not reach threshold
-        """)
+    st.markdown('<div class="section-divider">🔍</div>', unsafe_allow_html=True)
     
-    st.markdown("---")
-    st.markdown("### Interactive Chart")
+    # Interactive chart
+    st.markdown("**Interactive Chart:** Hover to explore individual songs")
     fig = create_data_exploration_scatter(df_train)
     st.plotly_chart(fig, use_container_width=True)
     
-    st.markdown("---")
-    st.markdown("### Explore the Data Table")
-    if st.checkbox("📋 Show all songs"):
-        st.dataframe(df_train, use_container_width=True)
+    # Data table (collapsed by default for less scrolling)
+    with st.expander("📋 See all song data"):
+        st.dataframe(df_train, use_container_width=True, hide_index=True)
     
-    st.markdown("---")
-    st.markdown("### Reflect on the Data")
+    st.markdown('<div class="section-divider">❓</div>', unsafe_allow_html=True)
     
-    q1 = st.radio(
-        "❓ Do hit songs generally have higher energy?",
-        ["", "Yes, hit songs tend to have more energy", "No, energy doesn't seem to matter", "It depends on other factors"],
-        key='q1'
-    )
+    # Reflection questions - quick style
+    st.markdown("**Quick Questions:** (Help us know what you discovered)")
     
-    q2 = st.radio(
-        "❓ Do faster songs always become hits?",
-        ["", "Yes, faster songs are always hits", "No, tempo alone doesn't guarantee hits", "Only very fast songs are hits"],
-        key='q2'
-    )
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        q1 = st.radio(
+            "Do hits tend to have HIGH energy?",
+            ["", "Yes! 🔥", "No, not really", "It depends"],
+            key='q1',
+            label_visibility="visible"
+        )
+    
+    with col2:
+        q2 = st.radio(
+            "Does FAST tempo = hit songs?",
+            ["", "Yes always", "No, not always", "Sometimes"],
+            key='q2',
+            label_visibility="visible"
+        )
     
     q3 = st.radio(
-        "❓ Which variable appears most useful for predicting popularity?",
-        ["", "Tempo (speed)", "Energy (intensity)", "Both seem equally useful", "Neither seems useful"],
-        key='q3'
+        "Which matters MORE for hits?",
+        ["", "Tempo speed 🎼", "Energy level ⚡", "Both equally 🤝"],
+        key='q3',
+        label_visibility="visible"
     )
     
     if q1 and q2 and q3:
         st.session_state.exploration_answers = {'q1': q1, 'q2': q2, 'q3': q3}
-        st.success("✓ Great observations! You're thinking like a data scientist!")
+        st.markdown("""
+        <div class="info-box">
+        ✅ <strong>Great work!</strong> You're thinking like a data scientist! 🧠
+        </div>
+        """, unsafe_allow_html=True)
         
-        if st.button("Continue to Model Training", key='explore_continue'):
-            st.session_state.current_stage = 2
-            st.rerun()
+        col1, col2, col3 = st.columns([1, 1, 1])
+        with col2:
+            if st.button("→ Next: Train Your Model", key='explore_continue', use_container_width=True):
+                st.session_state.current_stage = 2
+                st.rerun()
     else:
-        st.info("👉 Please answer all questions to continue.")
+        st.markdown("""
+        <div class="challenge-box">
+        👉 Answer all questions to unlock the next stage!
+        </div>
+        """, unsafe_allow_html=True)
 
 
 def stage_train_model():
@@ -293,33 +533,38 @@ def stage_train_model():
     df_train = load_training_data()
     
     st.markdown("""
-    Now you'll build your own machine learning model by setting two thresholds.
-    
-    **Your Model Rule:**
-    A song is predicted to be a hit if **BOTH** conditions are true:
-    1. Tempo >= Your tempo threshold
-    2. Energy >= Your energy threshold
-    
-    Adjust the sliders to get the best training accuracy!
-    """)
+    <div class="challenge-box">
+    <strong>⚙️ Your Challenge:</strong> Adjust the sliders to find the perfect thresholds. 
+    A song is a hit if BOTH conditions are true!
+    </div>
+    """, unsafe_allow_html=True)
     
     if st.session_state.model_locked:
-        st.warning("🔒 Your model is locked. Click 'Reset Model' to try again.")
+        st.markdown("""
+        <div class="metric-card">
+        <strong>🔒 Model Locked!</strong><br>
+        Your rules are set. Ready to test on new songs? 🚀
+        </div>
+        """, unsafe_allow_html=True)
+        
         col1, col2 = st.columns(2)
         with col1:
-            st.metric("Locked Tempo", st.session_state.locked_tempo_threshold)
+            st.metric("🎼 Tempo Threshold", f"{st.session_state.locked_tempo_threshold} BPM")
         with col2:
-            st.metric("Locked Energy", st.session_state.locked_energy_threshold)
+            st.metric("⚡ Energy Threshold", f"{st.session_state.locked_energy_threshold}")
     else:
+        st.markdown("**Adjust your decision rules:**")
         col1, col2 = st.columns(2)
+        
         with col1:
             tempo = st.slider(
-                "⏱️ Minimum Tempo (BPM)",
+                "🎼 Minimum Tempo (BPM)",
                 min_value=60,
                 max_value=160,
                 step=5,
                 value=st.session_state.tempo_threshold,
-                key='tempo_slider'
+                key='tempo_slider',
+                help="Songs faster than this are more likely to be hits"
             )
             st.session_state.tempo_threshold = tempo
         
@@ -330,7 +575,8 @@ def stage_train_model():
                 max_value=100,
                 step=5,
                 value=st.session_state.energy_threshold,
-                key='energy_slider'
+                key='energy_slider',
+                help="Songs with more energy tend to be hits"
             )
             st.session_state.energy_threshold = energy
     
@@ -342,67 +588,73 @@ def stage_train_model():
     
     cm = calculate_confusion_matrix(predictions, actual)
     
-    st.markdown("---")
-    st.markdown("### Your Decision Boundaries")
+    st.markdown('<div class="section-divider">📊</div>', unsafe_allow_html=True)
     
+    # Decision rule display
     if not st.session_state.model_locked:
         st.markdown(f"""
-        **Your current rule:**
-        > If (Tempo ≥ **{st.session_state.tempo_threshold} BPM**) AND (Energy ≥ **{st.session_state.energy_threshold}**), predict HIT ✓
-        """)
+        <div class="callout">
+        <strong>Your Decision Rule:</strong><br>
+        IF Tempo ≥ <strong style="color: #008445;">{st.session_state.tempo_threshold} BPM</strong> 
+        AND Energy ≥ <strong style="color: #008445;">{st.session_state.energy_threshold}</strong> 
+        THEN predict <strong style="color: #00AA55;">HIT ✓</strong>
+        </div>
+        """, unsafe_allow_html=True)
     
+    # Visual chart
     fig = create_training_scatter(df_train, st.session_state.tempo_threshold, st.session_state.energy_threshold)
     st.plotly_chart(fig, use_container_width=True)
     
-    st.markdown("---")
-    st.markdown("### Performance Metrics")
+    st.markdown('<div class="section-divider">🎯</div>', unsafe_allow_html=True)
     
+    # Performance metrics - compact and visual
     col1, col2, col3, col4 = st.columns(4)
+    
     with col1:
-        st.metric("Training Accuracy", f"{accuracy:.1f}%")
+        col1.metric("📈 Accuracy", f"{accuracy:.0f}%", delta=None)
+    
     with col2:
-        st.metric("Correct", cm['TP'] + cm['TN'])
+        col2.metric("✓ Correct", cm['TP'] + cm['TN'], delta=None)
+    
     with col3:
-        st.metric("Incorrect", cm['FP'] + cm['FN'])
+        col3.metric("✗ Incorrect", cm['FP'] + cm['FN'], delta=None)
+    
     with col4:
         if accuracy == 100:
-            st.metric("Status", "🎉 Perfect!")
+            st.markdown(f"""
+            <div class="metric-card" style="text-align: center; border-left-color: #FFC857;">
+            <div style="font-size: 2.5em;">🎉</div>
+            <strong>PERFECT!</strong>
+            </div>
+            """, unsafe_allow_html=True)
             if not st.session_state.show_celebration:
                 st.balloons()
                 st.session_state.show_celebration = True
-
     
-    st.markdown("---")
-    st.markdown("### Confusion Matrix")
+    # Confusion matrix
+    with st.expander("📊 See detailed confusion matrix"):
+        col1, col2 = st.columns(2)
+        with col1:
+            fig_cm = create_confusion_matrix_chart(cm, 'Your Confusion Matrix')
+            st.plotly_chart(fig_cm, use_container_width=True)
+        with col2:
+            st.markdown(f"""
+            **What This Means:**
+            
+            - ✓ True Positives (TP): **{cm['TP']}** - Correctly found hits
+            - ✗ False Positives (FP): **{cm['FP']}** - False alarms
+            - ✗ False Negatives (FN): **{cm['FN']}** - Missed hits
+            - ✓ True Negatives (TN): **{cm['TN']}** - Correctly ruled out non-hits
+            """)
     
-    col1, col2 = st.columns(2)
-    with col1:
-        fig_cm = create_confusion_matrix_chart(cm, 'Training Confusion Matrix')
-        st.plotly_chart(fig_cm, use_container_width=True)
+    st.markdown('<div class="section-divider">🎬</div>', unsafe_allow_html=True)
     
-    with col2:
-        st.markdown("""
-        **Understanding the Results:**
-        
-        - **True Positives (TP):** Correctly predicted hits ✓
-        - **False Positives (FP):** False alarms - predicted hit but wasn't
-        - **False Negatives (FN):** Missed hits - didn't predict hit but should have
-        - **True Negatives (TN):** Correctly predicted non-hits ✓
-        """)
-        st.markdown(f"""
-        **Your Results:**
-        - Correctly predicted hits: **{cm['TP']}**
-        - False alarms: **{cm['FP']}**
-        - Missed hits: **{cm['FN']}**
-        - Correctly predicted non-hits: **{cm['TN']}**
-        """)
-    
-    st.markdown("---")
-    
+    # Action buttons
     col1, col2, col3 = st.columns(3)
+    
     with col1:
         if st.session_state.model_locked:
-            if st.button("🔄 Reset Model", key='reset_model'):
+            if st.button("🔄 Reset & Try Again", key='reset_model', use_container_width=True):
                 st.session_state.tempo_threshold = 120
                 st.session_state.energy_threshold = 75
                 st.session_state.model_locked = False
@@ -413,7 +665,7 @@ def stage_train_model():
     
     with col2:
         if not st.session_state.model_locked:
-            if st.button("🔒 Lock In My Model", key='lock_model'):
+            if st.button("🔒 Lock In My Model", key='lock_model', use_container_width=True):
                 st.session_state.locked_tempo_threshold = st.session_state.tempo_threshold
                 st.session_state.locked_energy_threshold = st.session_state.energy_threshold
                 st.session_state.model_locked = True
@@ -422,7 +674,7 @@ def stage_train_model():
     
     with col3:
         if st.session_state.model_locked:
-            if st.button("📊 Predict New Songs", key='go_to_predict'):
+            if st.button("🎵 Test New Songs →", key='go_to_predict', use_container_width=True):
                 st.session_state.current_stage = 3
                 st.rerun()
 
@@ -433,7 +685,7 @@ def stage_predict_songs():
     
     if not st.session_state.model_locked:
         st.error("⚠️ Please lock your model first!")
-        if st.button("← Back to Training", key='back_to_train'):
+        if st.button("← Back to Training", key='back_to_train', use_container_width=True):
             st.session_state.current_stage = 2
             st.rerun()
         return
@@ -441,13 +693,11 @@ def stage_predict_songs():
     df_test = load_testing_data()
     
     st.markdown("""
-    Your company has just received 6 unreleased songs. 
-    Nobody knows how popular they will become yet.
-    
-    **Use your trained model to predict the next big hits!**
-    
-    Remember: We're using **new, unseen data** to test your model fairly.
-    """)
+    <div class="challenge-box">
+    <strong>🎯 New Challenge:</strong> Your company just discovered 6 unreleased songs. 
+    Nobody knows if they'll be hits yet. <strong>Use your model to predict!</strong>
+    </div>
+    """, unsafe_allow_html=True)
     
     # Generate predictions
     predictions = make_predictions(
@@ -456,40 +706,41 @@ def stage_predict_songs():
         st.session_state.locked_energy_threshold
     )
     
-    st.markdown("---")
-    st.markdown("### Song Predictions")
+    st.markdown('<div class="section-divider">🎬</div>', unsafe_allow_html=True)
     
-    # Display song cards
+    # Song prediction cards
     cols = st.columns(2)
     for idx, (_, row) in enumerate(df_test.iterrows()):
         with cols[idx % 2]:
             prediction = predictions[idx]
-            pred_text = "✓ WILL BE A HIT" if prediction == 1 else "✗ Not a hit"
-            pred_color = "#008445" if prediction == 1 else "#FFC857"
+            pred_text = "WILL BE A HIT ✓" if prediction == 1 else "Not a hit"
+            pred_emoji = "🎉" if prediction == 1 else "❌"
+            pred_color = "#00AA55" if prediction == 1 else "#FF6B6B"
             
             st.markdown(f"""
-            <div class='metric-card' style='border-left-color: {pred_color}'>
-            <b>{row['Song']}</b><br>
-            Tempo: {row['Tempo']} BPM<br>
-            Energy: {row['Energy']}<br>
-            <div style='color: {pred_color}; font-weight: bold; margin-top: 10px;'>
-            Prediction: {pred_text}
+            <div class="song-card">
+            <div class="song-title">{pred_emoji} {row['Song']}</div>
+            <div class="song-stats">🎼 Tempo: <strong>{row['Tempo']} BPM</strong></div>
+            <div class="song-stats">⚡ Energy: <strong>{row['Energy']}</strong></div>
+            <div class="prediction-{'hit' if prediction == 1 else 'miss'}" style="color: {pred_color};">
+            → {pred_text}
             </div>
             </div>
             """, unsafe_allow_html=True)
     
-    st.markdown("---")
-    st.markdown("### Review Your Predictions")
+    st.markdown('<div class="section-divider">📋</div>', unsafe_allow_html=True)
     
-    if st.checkbox("📋 Show all predictions"):
+    # Data table (expandable)
+    with st.expander("📊 View prediction details"):
         pred_df = df_test.copy()
-        pred_df['Prediction'] = ['Hit' if p == 1 else 'Non-Hit' for p in predictions]
-        pred_df = pred_df[['Song', 'Tempo', 'Energy', 'Prediction']]
-        st.dataframe(pred_df, use_container_width=True)
+        pred_df['Your Prediction'] = ['🎉 HIT' if p == 1 else '❌ Not Hit' for p in predictions]
+        pred_df = pred_df[['Song', 'Tempo', 'Energy', 'Your Prediction']]
+        st.dataframe(pred_df, use_container_width=True, hide_index=True)
     
-    st.markdown("---")
+    st.markdown('<div class="section-divider">🚀</div>', unsafe_allow_html=True)
     
-    if st.button("🎬 Release the Songs!", key='submit_predictions'):
+    # Action button
+    if st.button("🎬 Release the Songs! (See Results)", key='submit_predictions', use_container_width=True):
         st.session_state.submitted_predictions = predictions
         st.session_state.current_stage = 4
         st.rerun()
@@ -501,7 +752,7 @@ def stage_evaluate_model():
     
     if st.session_state.submitted_predictions is None:
         st.error("⚠️ Please submit your predictions first!")
-        if st.button("← Back to Predictions", key='back_to_pred'):
+        if st.button("← Back to Predictions", key='back_to_pred', use_container_width=True):
             st.session_state.current_stage = 3
             st.rerun()
         return
@@ -517,29 +768,34 @@ def stage_evaluate_model():
     cm_test = calculate_confusion_matrix(predictions, actual)
     
     st.markdown("""
-    **The songs have been released!** Let's see how your model performed 
-    on new data it has never seen before.
-    """)
+    <div class="info-box">
+    <strong>🎬 The songs have been released!</strong><br>
+    Here's how your model performed on completely new data it never saw before...
+    </div>
+    """, unsafe_allow_html=True)
     
-    st.markdown("---")
-    st.markdown("### Results")
+    st.markdown('<div class="section-divider">🏆</div>', unsafe_allow_html=True)
     
+    # Comparison metrics
     col1, col2, col3, col4 = st.columns(4)
+    
     with col1:
-        st.metric("Training Accuracy", f"{st.session_state.training_accuracy:.1f}%")
+        col1.metric("📚 Training Accuracy", f"{st.session_state.training_accuracy:.0f}%")
+    
     with col2:
-        st.metric("Testing Accuracy", f"{testing_accuracy:.1f}%")
+        col2.metric("🧪 Testing Accuracy", f"{testing_accuracy:.0f}%")
+    
     with col3:
-        correct = cm_test['TP'] + cm_test['TN']
-        st.metric("Correct Predictions", correct)
+        col3.metric("✓ Correct", cm_test['TP'] + cm_test['TN'])
+    
     with col4:
-        incorrect = cm_test['FP'] + cm_test['FN']
-        st.metric("Incorrect Predictions", incorrect)
+        col4.metric("✗ Incorrect", cm_test['FP'] + cm_test['FN'])
     
-    st.markdown("---")
-    st.markdown("### Performance Comparison")
+    st.markdown('<div class="section-divider">📊</div>', unsafe_allow_html=True)
     
+    # Visual comparison
     col1, col2 = st.columns(2)
+    
     with col1:
         fig = create_accuracy_comparison_chart(
             st.session_state.training_accuracy,
@@ -548,88 +804,106 @@ def stage_evaluate_model():
         st.plotly_chart(fig, use_container_width=True)
     
     with col2:
-        fig_cm = create_confusion_matrix_chart(cm_test, 'Testing Confusion Matrix')
+        fig_cm = create_confusion_matrix_chart(cm_test, 'Your Testing Results')
         st.plotly_chart(fig_cm, use_container_width=True)
     
-    st.markdown("---")
-    st.markdown("### Detailed Results")
-
+    st.markdown('<div class="section-divider">🎵</div>', unsafe_allow_html=True)
     
-    # Detailed song results
-    st.markdown("#### Individual Song Results")
+    # Individual song results
+    st.markdown("**Song-by-Song Breakdown:**")
+    
+    cols = st.columns(2)
     for idx, (_, row) in enumerate(df_test.iterrows()):
         pred = predictions[idx]
         actual_val = actual[idx]
         correct = pred == actual_val
         
-        status = "✓ Correct" if correct else "✗ Incorrect"
-        emoji = "🎉" if correct else "❌"
+        status_emoji = "🎉" if correct else "❌"
+        status_text = "Correct!" if correct else "Incorrect"
+        pred_text = "Hit" if pred == 1 else "Not Hit"
+        actual_text = "Hit" if actual_val == 1 else "Not Hit"
         
-        pred_text = "Hit" if pred == 1 else "Non-Hit"
-        actual_text = "Hit" if actual_val == 1 else "Non-Hit"
+        with cols[idx % 2]:
+            st.markdown(f"""
+            <div class="song-card">
+            <div class="song-title">{status_emoji} {row['Song']}</div>
+            <div class="song-stats">Your prediction: <strong>{pred_text}</strong></div>
+            <div class="song-stats">Actual result: <strong>{actual_text}</strong></div>
+            <div class="song-stats" style="margin-top: 10px; color: {'#00AA55' if correct else '#FF6B6B'}; font-weight: bold;">
+            {status_text}
+            </div>
+            </div>
+            """, unsafe_allow_html=True)
+    
+    st.markdown('<div class="section-divider">💡</div>', unsafe_allow_html=True)
+    
+    # Learning explanation
+    with st.expander("📚 Why did training and testing accuracy differ?"):
+        st.markdown(f"""
+        **Training Accuracy:** {st.session_state.training_accuracy:.0f}%  
+        **Testing Accuracy:** {testing_accuracy:.0f}%  
+        **Difference:** {abs(st.session_state.training_accuracy - testing_accuracy):.0f}%
         
-        st.markdown(f"{emoji} **{row['Song']}**")
-        st.write(f"- Your prediction: {pred_text}")
-        st.write(f"- Actual result: {actual_text}")
-        st.write(f"- Status: {status}")
-        st.write("")
-    
-    st.markdown("---")
-    st.markdown("### Understanding Your Results")
-    
-    st.markdown("""
-    **Why did your training and testing accuracy differ?**
-    
-    - **Training data:** Your model was optimized on these songs, so it usually performs well.
-    - **Testing data:** New, unseen songs test whether your model generalizes to new situations.
-    - **The difference:** Shows whether your model learned general patterns or just memorized.
-    """)
-    
-    if abs(st.session_state.training_accuracy - testing_accuracy) > 20:
-        st.info("""
-        💡 **Large difference noticed!** When a model performs much better on 
-        training data than testing data, it might be **overfitting** - 
-        learning training data details rather than general patterns.
+        ---
+        
+        When you train a model on data, it learns to recognize patterns in THAT specific data. 
+        But does it learn GENERAL patterns that work on new data?
+        
+        - **Large difference?** Your model might be **overfitting** - memorizing details instead of learning patterns
+        - **Similar accuracy?** Your model learned REAL patterns that generalize! 🎯
         """)
     
-    st.markdown("---")
-    st.markdown("### Reflect on Your Model")
+    if abs(st.session_state.training_accuracy - testing_accuracy) > 20:
+        st.markdown("""
+        <div class="challenge-box">
+        💡 <strong>Overfitting detected!</strong> Your model performs much better on training data. 
+        This means it learned specific details rather than general patterns.
+        </div>
+        """, unsafe_allow_html=True)
     
-    st.markdown("**What additional information could help improve predictions?**")
+    st.markdown('<div class="section-divider">🧠</div>', unsafe_allow_html=True)
+    
+    # Reflection
+    st.markdown("**What features could improve predictions?** _(Choose what you think would help most)_")
     
     additional_features = st.multiselect(
-        "Select features that could help:",
+        "Additional features that could help:",
         [
-            "Artist popularity",
-            "Music genre",
-            "Social media trends",
-            "Marketing budget",
-            "Song duration",
-            "Danceability",
-            "Release date",
-            "Listener preferences"
+            "🎤 Artist's past hit rate",
+            "🎸 Musical genre",
+            "📱 Social media buzz",
+            "💰 Marketing budget",
+            "⏱️ Song duration",
+            "💃 Danceability",
+            "📅 Release date timing",
+            "👥 Listener demographics"
         ],
         key='additional_features'
     )
     
     if additional_features:
         st.session_state.reflection_response = additional_features
-        st.success(f"Great thinking! You selected: {', '.join(additional_features)}")
+        st.markdown(f"""
+        <div class="info-box">
+        ✅ <strong>Smart thinking!</strong> You selected: {len(additional_features)} feature(s)
+        </div>
+        """, unsafe_allow_html=True)
     
-    st.markdown("---")
+    st.markdown('<div class="section-divider">🤖</div>', unsafe_allow_html=True)
     
-    if st.button("🤖 Compare with AI Model", key='go_to_ai'):
+    # Next button
+    if st.button("→ Compare with AI Model", key='go_to_ai', use_container_width=True):
         st.session_state.current_stage = 5
         st.rerun()
 
 
 def stage_ai_comparison():
     """Stage 6: AI vs. Human Challenge"""
-    st.markdown('<div class="stage-header">🤖 AI vs. Human Challenge</div>', unsafe_allow_html=True)
+    st.markdown('<div class="stage-header">🤖 You vs. AI Challenge</div>', unsafe_allow_html=True)
     
     if st.session_state.testing_accuracy is None:
         st.error("⚠️ Please complete the evaluation first!")
-        if st.button("← Back to Evaluation", key='back_to_eval'):
+        if st.button("← Back to Evaluation", key='back_to_eval', use_container_width=True):
             st.session_state.current_stage = 4
             st.rerun()
         return
@@ -638,38 +912,39 @@ def stage_ai_comparison():
     df_test = load_testing_data()
     
     st.markdown("""
-    Now let's see how an actual machine learning algorithm performs on the same task.
-    
-    We'll train a **Decision Tree** model - an AI that automatically learns rules 
-    by finding useful ways to divide the data.
-    """)
+    <div class="challenge-box">
+    <strong>🎯 The Final Showdown:</strong> Let's see how an AI algorithm performs on the same task. 
+    Can your model beat machine learning? 🏆
+    </div>
+    """, unsafe_allow_html=True)
     
     # Train decision tree if not already done
     if not st.session_state.ai_model_trained:
-        X_train = df_train[['Tempo', 'Energy']].values
-        y_train = df_train['Hit'].values
-        
-        model = DecisionTreeClassifier(max_depth=2, random_state=42)
-        model.fit(X_train, y_train)
-        
-        # Get training predictions
-        ai_train_pred = model.predict(X_train)
-        ai_train_accuracy = calculate_accuracy(ai_train_pred, y_train)
-        
-        # Get testing predictions
-        X_test = df_test[['Tempo', 'Energy']].values
-        y_test = df_test['Hit'].values
-        ai_test_pred = model.predict(X_test)
-        ai_test_accuracy = calculate_accuracy(ai_test_pred, y_test)
-        
-        st.session_state.ai_model_trained = True
-        st.session_state.ai_train_accuracy = ai_train_accuracy
-        st.session_state.ai_test_accuracy = ai_test_accuracy
-        st.session_state.ai_predictions = ai_test_pred
+        with st.spinner("🤖 Training AI model..."):
+            X_train = df_train[['Tempo', 'Energy']].values
+            y_train = df_train['Hit'].values
+            
+            model = DecisionTreeClassifier(max_depth=2, random_state=42)
+            model.fit(X_train, y_train)
+            
+            # Get training predictions
+            ai_train_pred = model.predict(X_train)
+            ai_train_accuracy = calculate_accuracy(ai_train_pred, y_train)
+            
+            # Get testing predictions
+            X_test = df_test[['Tempo', 'Energy']].values
+            y_test = df_test['Hit'].values
+            ai_test_pred = model.predict(X_test)
+            ai_test_accuracy = calculate_accuracy(ai_test_pred, y_test)
+            
+            st.session_state.ai_model_trained = True
+            st.session_state.ai_train_accuracy = ai_train_accuracy
+            st.session_state.ai_test_accuracy = ai_test_accuracy
+            st.session_state.ai_predictions = ai_test_pred
     
-    st.markdown("---")
-    st.markdown("### Comparison Results")
+    st.markdown('<div class="section-divider">📊</div>', unsafe_allow_html=True)
     
+    # Visual comparison chart
     fig = create_ai_comparison_chart(
         st.session_state.training_accuracy,
         st.session_state.testing_accuracy,
@@ -678,43 +953,77 @@ def stage_ai_comparison():
     )
     st.plotly_chart(fig, use_container_width=True)
     
-    st.markdown("---")
-    st.markdown("### Head-to-Head Comparison")
+    st.markdown('<div class="section-divider">🏆</div>', unsafe_allow_html=True)
     
+    # Head-to-head comparison cards
     col1, col2, col3 = st.columns(3)
     
     with col1:
-        st.markdown("**Your Model**")
-        st.metric("Training", f"{st.session_state.training_accuracy:.1f}%")
-        st.metric("Testing", f"{st.session_state.testing_accuracy:.1f}%")
+        st.markdown("""
+        <div class="comparison-card">
+        <h3>👨‍💼 Your Model</h3>
+        📚 Training: <strong>{:.0f}%</strong><br>
+        🧪 Testing: <strong>{:.0f}%</strong>
+        </div>
+        """.format(st.session_state.training_accuracy, st.session_state.testing_accuracy), 
+        unsafe_allow_html=True)
     
     with col2:
-        st.markdown("**AI Model (Decision Tree)**")
-        st.metric("Training", f"{st.session_state.ai_train_accuracy:.1f}%")
-        st.metric("Testing", f"{st.session_state.ai_test_accuracy:.1f}%")
+        st.markdown("""
+        <div class="comparison-card">
+        <h3>🤖 AI Model (Decision Tree)</h3>
+        📚 Training: <strong>{:.0f}%</strong><br>
+        🧪 Testing: <strong>{:.0f}%</strong>
+        </div>
+        """.format(st.session_state.ai_train_accuracy, st.session_state.ai_test_accuracy), 
+        unsafe_allow_html=True)
     
     with col3:
-        st.markdown("**Winner**")
         if st.session_state.testing_accuracy > st.session_state.ai_test_accuracy:
-            st.success("🏆 You won!")
+            st.markdown("""
+            <div class="metric-card" style="text-align: center; border-left-color: #FFC857; background: linear-gradient(135deg, #FFFBF0 0%, #FFF8E1 100%);">
+            <div style="font-size: 2em;">🏆</div>
+            <strong>YOU WON!</strong><br>
+            <small>Humans: {:.0f}%<br>AI: {:.0f}%</small>
+            </div>
+            """.format(st.session_state.testing_accuracy, st.session_state.ai_test_accuracy), 
+            unsafe_allow_html=True)
         elif st.session_state.testing_accuracy < st.session_state.ai_test_accuracy:
-            st.info("🤖 AI won!")
+            st.markdown("""
+            <div class="metric-card" style="text-align: center; border-left-color: #008445;">
+            <div style="font-size: 2em;">🤖</div>
+            <strong>AI WON!</strong><br>
+            <small>AI: {:.0f}%<br>Humans: {:.0f}%</small>
+            </div>
+            """.format(st.session_state.ai_test_accuracy, st.session_state.testing_accuracy), 
+            unsafe_allow_html=True)
         else:
-            st.warning("🤝 Tie!")
+            st.markdown("""
+            <div class="metric-card" style="text-align: center; border-left-color: #FFC857; background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);">
+            <div style="font-size: 2em;">🤝</div>
+            <strong>TIE!</strong><br>
+            <small>Both: {:.0f}%</small>
+            </div>
+            """.format(st.session_state.testing_accuracy), 
+            unsafe_allow_html=True)
     
-    st.markdown("---")
-    st.markdown("### Understanding Decision Trees")
+    st.markdown('<div class="section-divider">🧠</div>', unsafe_allow_html=True)
     
-    st.markdown("""
-    A decision tree learns rules automatically by:
-    1. Finding the best feature to split on (Tempo or Energy)
-    2. Finding the best threshold value
-    3. Repeating until it can't improve further
+    # How decision trees work
+    with st.expander("💡 How does a Decision Tree learn?"):
+        st.markdown("""
+        A **Decision Tree** is like a flowchart:
+        
+        1. **Finds the best question:** "Is Tempo ≥ 115?"
+        2. **Splits the data:** Some songs go left, some go right
+        3. **Repeats:** For each group, asks another question: "Is Energy ≥ 68?"
+        4. **Makes predictions:** Based on which group songs end up in
+        
+        The cool part? The algorithm automatically finds these thresholds by trying many options. 
+        You did this manually! That's the data science mindset. 🎯
+        """)
     
-    In this case, the decision tree learned rules similar to what you created manually!
-    """)
-    
-    if st.checkbox("🔬 Show Behind the Code"):
+    with st.expander("👨‍💻 See the Python code"):
         st.markdown("""
         ```python
         from sklearn.tree import DecisionTreeClassifier
@@ -723,23 +1032,22 @@ def stage_ai_comparison():
         X_train = df_train[['Tempo', 'Energy']]
         y_train = df_train['Hit']
         
-        # Train the decision tree with max depth of 2
-        # This keeps it simple and interpretable
+        # Create and train the model
         model = DecisionTreeClassifier(
-            max_depth=2,          # Maximum splits
-            random_state=42       # For reproducibility
+            max_depth=2,          # Keep it simple & interpretable
+            random_state=42       # Same results every time
         )
         model.fit(X_train, y_train)
         
-        # Make predictions on testing data
-        # (Data the model has never seen before)
+        # Make predictions on NEW songs
         predictions = model.predict(X_test)
         ```
         """)
     
-    st.markdown("---")
+    st.markdown('<div class="section-divider">🚀</div>', unsafe_allow_html=True)
     
-    if st.button("📚 Discover Data Science", key='go_to_ds'):
+    # Final button
+    if st.button("→ Discover Your Data Science Journey", key='go_to_ds', use_container_width=True):
         st.session_state.current_stage = 6
         st.rerun()
 
@@ -748,34 +1056,36 @@ def stage_ai_comparison():
 
 def stage_discover_data_science():
     """Stage 7: Discover Data Science"""
-    st.markdown('<div class="stage-header">🚀 You Just Thought Like a Data Scientist!</div>', unsafe_allow_html=True)
+    st.markdown('<div class="stage-header">🚀 You Just Became a Data Scientist!</div>', unsafe_allow_html=True)
     
     st.markdown("""
-    Congratulations! You just completed the entire data science workflow.
-    Let's explore how data scientists work in the real world.
-    """)
+    <div class="info-box">
+    You completed the entire data science workflow. That's what real data scientists do every day!
+    </div>
+    """, unsafe_allow_html=True)
     
-    st.markdown("---")
-    st.markdown("### The Data Science Workflow")
+    st.markdown('<div class="section-divider">📚</div>', unsafe_allow_html=True)
+    
+    # Data science workflow with visuals
+    st.markdown("**The Data Science Workflow You Just Followed:**")
     
     for item in DATA_SCIENCE_WORKFLOW:
         st.markdown(f"""
-        **{item['step']}. {item['emoji']} {item['title']}**
-        
-        {item['description']}
-        
-        *{item['activity']}*
+        {item['emoji']} **{item['step']}. {item['title']}**  
+        {item['description']}  
+        *You: {item['activity']}*
         """)
     
-    st.markdown("---")
-    st.markdown("### Where is Data Science Used?")
+    st.markdown('<div class="section-divider">🌍</div>', unsafe_allow_html=True)
+    
+    # Career exploration
+    st.markdown("**Where Data Science is Used in the REAL WORLD:**")
     
     for item in CAREER_EXAMPLES:
         with st.expander(f"{item['emoji']} {item['field']}"):
             st.write(item['example'])
     
-    st.markdown("---")
-    st.markdown("### Your Final Score")
+    st.markdown('<div class="section-divider">🏆</div>', unsafe_allow_html=True)
     
     # Calculate final score
     exploration_complete = bool(st.session_state.exploration_answers)
@@ -797,54 +1107,78 @@ def stage_discover_data_science():
         st.session_state.ai_model_trained
     )
     
+    # Score display
+    st.markdown("**Your Final Score:**")
+    
     col1, col2 = st.columns([1, 2])
     
     with col1:
         st.markdown(f"""
-        <div style='text-align: center; font-size: 3em; color: #008445;'>
+        <div style='text-align: center; background: linear-gradient(135deg, #E8F0ED 0%, #F4F6F5 100%); 
+                    border: 3px solid #008445; border-radius: 15px; padding: 30px; margin: 20px 0;'>
+        <div style='font-size: 4em; color: #008445; font-weight: 900;'>
         {final_score}
         </div>
-        <div style='text-align: center; font-size: 1.2em; font-weight: bold;'>
-        / 100 points
+        <div style='font-size: 1.2em; color: #333; font-weight: 600;'>
+        / 100 Points
+        </div>
         </div>
         """, unsafe_allow_html=True)
     
     with col2:
-        st.markdown("### Your Achievements")
+        st.markdown("**🏅 Your Achievements:**")
+        achievement_count = 0
         for ach_key, ach_data in ACHIEVEMENTS.items():
             if achievements[ach_key]:
+                achievement_count += 1
                 st.markdown(f'<div class="achievement-badge">{ach_data["emoji"]} {ach_data["name"]}</div>', 
                            unsafe_allow_html=True)
+        
+        if achievement_count == 0:
+            st.markdown("_Keep playing to unlock achievements!_")
     
-    st.markdown("---")
-    st.markdown("### Scorecard")
+    st.markdown('<div class="section-divider">📋</div>', unsafe_allow_html=True)
     
-    scorecard_data = {
-        'Category': ['Data Exploration', 'Training Accuracy', 'Testing Accuracy', 'Reflection Activity', 'TOTAL'],
-        'Points Earned': [
-            15 if exploration_complete else 0,
-            int((st.session_state.training_accuracy / 100) * 25),
-            int(((st.session_state.testing_accuracy or 0) / 100) * 50),
-            10 if reflection_complete else 0,
-            final_score
-        ],
-        'Points Possible': [15, 25, 50, 10, 100]
-    }
+    # Detailed scorecard
+    with st.expander("📊 See your detailed scorecard"):
+        scorecard_data = {
+            'Category': [
+                '🔍 Data Exploration',
+                '📚 Training Accuracy',
+                '🧪 Testing Accuracy',
+                '💭 Reflection Activity',
+                '🎯 TOTAL SCORE'
+            ],
+            'Points Earned': [
+                15 if exploration_complete else 0,
+                int((st.session_state.training_accuracy / 100) * 25),
+                int(((st.session_state.testing_accuracy or 0) / 100) * 50),
+                10 if reflection_complete else 0,
+                final_score
+            ],
+            'Points Possible': [15, 25, 50, 10, 100]
+        }
+        
+        scorecard_df = pd.DataFrame(scorecard_data)
+        st.dataframe(scorecard_df, use_container_width=True, hide_index=True)
     
-    scorecard_df = pd.DataFrame(scorecard_data)
-    st.dataframe(scorecard_df, use_container_width=True)
+    st.markdown('<div class="section-divider">🎓</div>', unsafe_allow_html=True)
     
-    st.markdown("---")
-    st.markdown("### Start Your Data Science Journey at Cuesta College")
+    # Cuesta College call-to-action
+    st.markdown("**Start Your Data Science Journey at Cuesta College** 📚")
     
     st.markdown("""
-    Cuesta College's Associate of Science in Data Science provides a foundation in 
-    mathematics, statistics, computer science, and data analysis. The program is 
-    designed primarily to prepare students for transfer to a four-year university 
-    while developing foundational skills for future careers in data science and related fields.
+    Cuesta College's **Associate of Science in Data Science** teaches you:
+    
+    - 📊 Statistics and probability
+    - 💻 Programming and databases  
+    - 🤖 Machine learning and AI
+    - 📈 Data analysis and visualization
+    
+    Designed to prepare you for university transfer AND real-world data science careers!
     """)
     
-    col1, col2, col3 = st.columns(3)
+    col1, col2, col3, col4 = st.columns(4)
     with col1:
         if URLS['data_science_program']:
             st.link_button("📚 Data Science Program", URLS['data_science_program'])
@@ -853,22 +1187,22 @@ def stage_discover_data_science():
             st.link_button("🎓 Admissions", URLS['admissions'])
     with col3:
         if URLS['cuesta_home']:
-            st.link_button("🏫 Cuesta College", URLS['cuesta_home'])
+            st.link_button("🏫 Cuesta Home", URLS['cuesta_home'])
+    with col4:
+        st.markdown("")
     
-    st.markdown("---")
+    st.markdown('<div class="section-divider">🎮</div>', unsafe_allow_html=True)
     
-    if st.button("🎮 Play Again!", key='play_again_confirm'):
-        st.session_state.current_stage = 7
-        
-        # Show confirmation
-        if st.session_state.current_stage == 7:
-            if st.button("✓ Yes, reset everything", key='confirm_reset'):
-                # Reset all session state
-                for key in list(st.session_state.keys()):
-                    if key not in ['instructor_mode']:
-                        del st.session_state[key]
-                st.session_state.current_stage = 0
-                st.rerun()
+    # Reset button
+    col1, col2, col3 = st.columns([1, 1, 1])
+    with col2:
+        if st.button("🎮 Play Again!", key='play_again', use_container_width=True):
+            # Reset all session state
+            for key in list(st.session_state.keys()):
+                if key not in ['instructor_mode']:
+                    del st.session_state[key]
+            st.session_state.current_stage = 0
+            st.rerun()
 
 
 def show_instructor_mode():
@@ -901,15 +1235,27 @@ def main():
     """Main application logic."""
     initialize_session_state()
     
-    # Header
+    # Animated header
     st.markdown(f"""
     <style>
     .header {{
-        background: linear-gradient(90deg, #008445 0%, #004422 100%);
-        padding: 20px;
-        border-radius: 10px;
+        background: linear-gradient(135deg, #008445 0%, #004422 100%);
+        padding: 30px;
+        border-radius: 15px;
         color: white;
-        margin-bottom: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 24px rgba(0, 132, 69, 0.3);
+    }}
+    .header h1 {{
+        margin: 0;
+        font-size: 2.8em;
+        font-weight: 900;
+        letter-spacing: -1px;
+    }}
+    .header p {{
+        margin: 10px 0 0 0;
+        font-size: 1.1em;
+        opacity: 0.95;
     }}
     </style>
     <div class='header'>
@@ -918,24 +1264,37 @@ def main():
     </div>
     """, unsafe_allow_html=True)
     
-    # Sidebar
-    st.sidebar.markdown("### 🗂️ Navigation")
+    # Sidebar navigation
+    st.sidebar.markdown("""
+    <style>
+    .sidebar-header {
+        font-size: 1.2em;
+        font-weight: 700;
+        color: #008445;
+        margin-bottom: 15px;
+    }
+    </style>
+    <div class="sidebar-header">📍 Navigation</div>
+    """, unsafe_allow_html=True)
     
     stages = [
-        "Welcome",
-        "Explore Data",
-        "Train Model",
-        "Predict Songs",
-        "Evaluate Model",
-        "AI Challenge",
-        "Data Science"
+        "🎯 Welcome",
+        "📊 Explore Data",
+        "🤖 Train Model",
+        "🎵 Predict Songs",
+        "📈 Evaluate",
+        "🤖 AI Challenge",
+        "🚀 Finish"
     ]
     
-    # Progress bar
-    progress = st.sidebar.progress(st.session_state.current_stage / 6)
-    st.sidebar.markdown(f"**Stage {st.session_state.current_stage + 1} of 7:** {stages[st.session_state.current_stage]}")
+    # Progress visualization
+    progress = st.sidebar.progress((st.session_state.current_stage + 1) / 7)
+    stage_indicator = f"**Stage {st.session_state.current_stage + 1}/7** — {stages[st.session_state.current_stage]}"
+    st.sidebar.markdown(stage_indicator)
     
-    # Instructor toggle
+    st.sidebar.markdown("---")
+    
+    # Instructor mode toggle
     instructor = st.sidebar.checkbox("🏫 Instructor Mode", value=st.session_state.instructor_mode)
     st.session_state.instructor_mode = instructor
     
@@ -943,6 +1302,31 @@ def main():
         show_instructor_mode()
     
     st.sidebar.markdown("---")
+    
+    # Quick stats if started
+    if st.session_state.current_stage > 0:
+        st.sidebar.markdown("**📊 Your Progress:**")
+        
+        if st.session_state.model_locked:
+            st.sidebar.metric("Model Status", "🔒 Locked")
+        
+        if st.session_state.training_accuracy > 0:
+            st.sidebar.metric("Training Score", f"{st.session_state.training_accuracy:.0f}%")
+        
+        if st.session_state.testing_accuracy is not None:
+            st.sidebar.metric("Testing Score", f"{st.session_state.testing_accuracy:.0f}%")
+        
+        if st.session_state.final_score is not None:
+            st.sidebar.markdown("""
+            <div class="metric-card" style="text-align: center;">
+            <div style="font-size: 2em; color: #008445;">🏆</div>
+            <strong>Final Score</strong><br>
+            {:.0f}/100
+            </div>
+            """.format(st.session_state.final_score), unsafe_allow_html=True)
+    
+    st.sidebar.markdown("---")
+    st.sidebar.markdown("*💡 Tip: Progress is saved as you go!*")
     
     # Render current stage
     if st.session_state.current_stage == 0:
@@ -964,7 +1348,9 @@ def main():
     st.markdown("---")
     st.markdown("""
     <div class='footer'>
-    Cuesta College | Mathematics & Computer Science Division | High School STEM Day
+    <strong>🎓 Cuesta College</strong> | Mathematics & Computer Science Division | High School STEM Day
+    <br>
+    <small style="opacity: 0.7;">Think Like a Data Scientist • Make Real Predictions • Discover Your Future</small>
     </div>
     """, unsafe_allow_html=True)
 
