@@ -13,3 +13,7 @@ toolbarMode = "minimal"
 port = 8501
 headless = true
 runOnSave = true
+
+[logger]
+level = "info"
+
